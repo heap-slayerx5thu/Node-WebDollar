@@ -37,9 +37,11 @@ class NodeWebPeer {
                 reconnectTimer: 100,
                 iceTransportPolicy: 'relay',
                 config: {
+
                     /*
                         SUNT/TURN servers list https://gist.github.com/yetithefoot/7592580
                      */
+
                     iceServers: [
                             {
                                 urls: "stun:numb.viagenie.ca",
