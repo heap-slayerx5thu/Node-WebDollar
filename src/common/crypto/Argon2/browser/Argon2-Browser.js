@@ -1,7 +1,12 @@
 const argon2 = require('argon2-browser').argon2;
+import consts from 'consts/const_global'
 
-                             //WebDollar_make_$
-const HASH_ARGON2_OPTIONS = { salt: 'WebDollar_make_$', time: 4, mem: 8192, parallelism: 2, type: argon2.ArgonType.Argon2d, hashLen: 32, distPath: 'https://antelle.github.io/argon2-browser/dist' }
+/*
+    TUTORIAL BASED ON https://github.com/antelle/argon2-browser/blob/master/docs/test.html
+ */
+
+
+const HASH_ARGON2_OPTIONS = { salt: consts.HASH_ARGON2_PARAMS.salt, time: consts.HASH_ARGON2_PARAMS.time, mem: consts.HASH_ARGON2_PARAMS.memBytes, parallelism: consts.HASH_ARGON2_PARAMS.parallelism, type: consts.HASH_ARGON2_PARAMS.type, hashLen: consts.HASH_ARGON2_PARAMS.hashLen, distPath: consts.HASH_ARGON2_PARAMS.distPath}
 
 class Argon2Browser{
 
