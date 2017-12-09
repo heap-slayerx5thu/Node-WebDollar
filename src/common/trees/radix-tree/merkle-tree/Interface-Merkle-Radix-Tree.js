@@ -7,18 +7,12 @@ import InterfaceMerkleTree from './../../merkle-tree/Interface-Merkle-Tree'
 /*
     Multiple inheritance Tutorial based on https://stackoverflow.com/questions/29879267/es6-class-multiple-inheritance
 */
-
-const InterfaceMerkleTreeClass = (InterfaceMerkleTree) => class extends InterfaceMerkleTree{
-};
+const InterfaceMerkleTreeClass = (InterfaceMerkleTree) => class extends InterfaceMerkleTree{ };
 
 class InterfaceRadixMerkleTree extends InterfaceRadixTree {
 
     constructor(){
         super();
-    }
-
-    setNode(node, value){
-        InterfaceRadixTree.prototype.setNode(this, node);
     }
 
     changedNode(node){
@@ -42,13 +36,12 @@ class InterfaceRadixMerkleTree extends InterfaceRadixTree {
 
         if (!InterfaceRadixTree.prototype.checkInvalidNode.call(this, node)) return false;
 
-        //it should have a valid hash
-
-        if (typeof node.hash === 'undefined' || node.hash === null) return false;
-
-        return true;
+        return InterfaceMerkleTree.prototype.checkInvalidNode.call(this, node);
     }
 
+    /*
+        inherited
+    */
     validateHash(node){
         return InterfaceMerkleTree.prototype.validateHash.call(this, node);
     }
