@@ -1,18 +1,14 @@
 import InterfaceRadixTree from 'common/trees/radix-tree/Interface-Radix-Tree'
 import InterfaceBlockchainTransaction from 'common/blockchain/interface-blockchain/transactions/transaction/Interface-Blockchain-Transaction'
 
-/**
- * TODO: this Radix Tree is not activated at the moment.
- */
-
-class InterfaceTransactionsUniqueness extends InterfaceRadixTree {
+class InterfaceTransactionsUniqueness {
 
     addTransactionUniqueness(txId){
 
         if (txId instanceof InterfaceBlockchainTransaction)
             txId = txId.txId;
 
-        return this.add(txId, true);
+        //return this.add(txId, true);
     }
 
     searchTransactionsUniqueness(txIds){
@@ -35,7 +31,7 @@ class InterfaceTransactionsUniqueness extends InterfaceRadixTree {
         if (txId instanceof InterfaceBlockchainTransaction)
             txId = txId.txId;
 
-        return this.search(txId).result;
+        //return this.search(txId).result;
 
     }
 
@@ -44,7 +40,7 @@ class InterfaceTransactionsUniqueness extends InterfaceRadixTree {
         if (txId instanceof InterfaceBlockchainTransaction)
             txId = txId.txId;
 
-        return this.delete(txId);
+        //return this.delete(txId);
 
     }
 
